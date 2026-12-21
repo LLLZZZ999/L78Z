@@ -6,11 +6,38 @@
 
 喜欢探险，可以去巨大化平原挑战巨人，或到末地外岛寻找巨大化末影人。想省去反复合成的步骤，给禁止套娃合成器装上锻造台，放入两块金锭、一根木棍和一颗下界之星，就能直接做出投机者之刃。
 
-[下载模组 JAR](https://github.com/LLLZZZ999/L78Z/releases/download/v1.4.0/l78z-1.20.1-1.4.0.jar) · [完整源码 ZIP](https://github.com/LLLZZZ999/L78Z/releases/download/v1.4.0/l78z-1.20.1-1.4.0-sources.zip) · [1.4.0 更新说明](https://github.com/LLLZZZ999/L78Z/releases/tag/v1.4.0)
+[下载模组 JAR](https://github.com/LLLZZZ999/L78Z/releases/download/v1.5.0/l78z-1.20.1-1.5.0.jar) · [完整源码 ZIP](https://github.com/LLLZZZ999/L78Z/releases/download/v1.5.0/l78z-1.20.1-1.5.0-sources.zip) · [1.5.0 更新说明](https://github.com/LLLZZZ999/L78Z/releases/tag/v1.5.0)
 
 将 JAR 放入 `mods` 文件夹。联机时，客户端和服务端都要安装相同版本。JEI 可选。
 
+**1.5.0 新增随身花圃。** 安装植物魔法、Curios 和帕秋莉手册后，用花肥和泥土合成花圃，再种入一朵功能花。把它放进背包或护符栏，带上随身魔力就能使用。
+
 ## 玩法与配置
+
+<details>
+<summary>随身花圃 · 植物魔法联动、合成与使用</summary>
+
+## 第五个物品 · 随身花圃
+
+随身花圃（`l78z:pocket_garden`）是植物魔法的可选联动物品。安装 Forge 版植物魔法（Botania）及其前置 Curios、帕秋莉手册（Patchouli）后，可以在「乱七八糟」创造物品栏找到它。单独安装 L78Z 时没有该物品和配方。
+
+1. 将 **1 个花肥**（`botania:fertilizer`）和 **1 个泥土** 放入合成栏，得到一个空花圃。
+2. 将空花圃和 **1 朵功能花** 再次合成。两步都是无序合成，背包的 2×2 合成栏就够用。一个花圃种一朵花，模型会显示对应的花。
+3. 将花圃放在背包、快捷栏、副手或 Curios **护符栏**，带上有魔力的魔力石板或魔力之戒。花圃默认开启，以玩家脚下所在格为中心工作，无需放置方块或绑定魔力池。
+
+手持花圃对空右键可开关，潜行对空右键取出原花，空花圃可以继续使用。背包已满时，取出的花会掉在身边。每个花圃独立运行，允许同种花同时生效，数量只受可用栏位限制。多个花圃共用玩家的随身魔力。魔力耗尽时暂停，补充后自动恢复。每朵花仍需满足自身的工作条件，重复效果能否叠加取决于原花的规则。
+
+本次支持植物魔法本体的功能花，包括迷你、浮空变体和消音柑。产能花、普通神秘花和附属模组的花不能种入。花圃沿用本体的作用范围、工作间隔和魔力开销，通常不工作就不扣魔力。原本不消耗魔力的功能仍需有随身魔力才能启用。
+
+| 功能花 | 携带效果 |
+| --- | --- |
+| 田园康乃馨 | 在玩家周围寻找可催熟的作物 |
+| 漏斗花 | 把经过拾取延迟且允许远程移动的掉落物收入背包。背包放不下的部分留在地上 |
+| 扇水仙 | 沿玩家的水平朝向吹动掉落物 |
+| 凌空蓟 | 手持花圃对方块右键指定传送目标，目标须在同一维度且区块已加载。对空右键仍用于开关 |
+| 凝矿兰、手掌花、娇媚之刺等 | 仍会改动周围方块、使用掉落物或伤害附近生物。在家中或动物栏附近使用前请检查开关 |
+
+</details>
 
 <details>
 <summary>万剑匣与剑意修炼 · 飞剑追击、悬剑、管理指令</summary>
@@ -488,6 +515,7 @@ Forge 会在首次启动客户端、打开存档或启动专用服务器时创�
 | `fleshRipper.heavyAttackHealthCost`、`heavyAttackMinHealth` | `2.0`、`4.0` | 消耗和所需最低生命值，扣除后必须仍有生命值 |
 | `fleshRipper.heavyAttackDamagePercent`、`heavyAttackRange`、`heavyAttackAngle`、`heavyAttackCooldownSeconds` | `200`、`3.0`、`120.0`、`6` | 重击伤害百分比、范围格数、角度、冷却秒数 |
 | `starGate.allowBottling` | `true` | 空瓶可从激活的末地传送门装取药水 |
+| `pocketGarden.enabled` | `true` | 允许随身花圃工作。关闭后仍可取出已种入的花 |
 | `starGate.allowCreatureTravel` | `true` | 潜行右键给生物使用星门药水 |
 
 万剑匣的六项路线权重位于 `[swordCase.routeWeights]`，每项可填 0～100 的整数。每条路线的概率等于该项权重除以权重总和。总和为 100 时，数值就是百分比。设为 0 可单独关闭该路线，全部为 0 时统一使用直线突刺。
@@ -517,6 +545,8 @@ Forge 会在首次启动客户端、打开存档或启动专用服务器时创�
 <summary>从源码构建</summary>
 
 ## 构建
+
+默认开发客户端不加载植物魔法。需要测试随身花圃时，在 Windows 项目目录执行 `gradlew.bat runClient -PwithBotania`。该参数会加载植物魔法 1.20.1-456、Curios 5.14.1 和帕秋莉手册 85。联动依赖不会打入 L78Z 的 JAR。
 
 在 IntelliJ IDEA 里同步 Gradle 后，从右上角运行配置选择「启动 Minecraft (L78Z)」，再点绿色三角。首次启动可能需要下载 Minecraft 资源。
 
